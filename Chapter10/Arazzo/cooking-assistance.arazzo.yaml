@@ -1,0 +1,257 @@
+arazzo: 1.1.0
+info:
+  title: Larder — Cooking Assistance
+  summary: A cook in trouble asks for help, waits for an answer and reads it; a community cook or chef
+    answers.
+  description: 'Derived from the Larder Event Model (one board image, framed "Help" part;
+
+    swimlanes Registration · Meal Planning · Sharing · Cook Assistance ·
+
+    Meal Preparation · Notification · AI Avatar).
+
+    Workflows describe user interactions only. The Notification and AI Avatar
+
+    lanes carry no user action; their slices appear here as a wait.
+
+    Operations come from the Chapter 12 Cooking Assistance contracts
+
+    (OpenAPI and AsyncAPI, Claude Fable 5.1).
+
+    '
+  version: 1.0.0
+sourceDescriptions:
+- name: cookingAssistanceApi
+  url: ./cooking-assistance.openapi.yaml
+  type: openapi
+- name: cookingAssistanceEvents
+  url: ./cooking-assistance.asyncapi.yaml
+  type: asyncapi
+workflows:
+- workflowId: getHelpWhenStuck
+  summary: Ask for help, wait until someone answers, and read the help.
+  description: 'Cook Assistance lane: Request help → Help requested; the Notification and
+
+    AI Avatar lanes react; Help provided comes back and the cook sees Help.
+
+    Reached from the Meal Preparation trouble events (Step unclear,
+
+    Catastrophe happened) and from the pictures the cook takes in Sharing.
+
+    '
+  x-event-model:
+    lane: Cook Assistance
+    actor: Cook
+    image: 1
+    recurrence: reached from Step unclear, Catastrophe happened and Pictures taken
+  inputs:
+    type: object
+    required:
+    - title
+    - type
+    - description
+    - preferredProvider
+    - correlationId
+    properties:
+      title:
+        type: string
+        description: Short headline, e.g. "Burning Catastrophe".
+      type:
+        type: string
+        description: INGREDIENT_SUBSTITUTE, PREPARATION_STEP_EXPLANATION, STEPS_TO_MITIGATE_CATASTROPHE
+          or MENU_PROPOSAL.
+      description:
+        type: string
+        description: The cook's own account, e.g. "Scones are burned and mother in law is coming in 30
+          minutes".
+      recipe:
+        type: string
+        description: The recipe the request is about (mandatory for step and ingredient help).
+      preferredProvider:
+        type: array
+        items:
+          type: string
+        description: CHEF, GRANDMA_AVATAR, COMMUNITY — Chef only alone and only for MENU_PROPOSAL.
+      correlationId:
+        type: string
+        description: Traces one help journey from request to help (AsyncAPI MessageHeader.correlationId).
+  steps:
+  - stepId: requestHelp
+    description: The cook describes what went wrong and chooses who may answer.
+    operationId: $sourceDescriptions.cookingAssistanceApi.createHelpRequest
+    parameters:
+    - &id001
+      name: version
+      in: header
+      value: 1.0.0
+    requestBody:
+      contentType: application/json
+      payload:
+        title: $inputs.title
+        type: $inputs.type
+        description: $inputs.description
+        recipe: $inputs.recipe
+        preferredProvider: $inputs.preferredProvider
+    successCriteria:
+    - condition: $statusCode == 201
+    onFailure:
+    - name: helpRequestInvariantViolated
+      type: end
+      criteria:
+      - condition: $statusCode == 400
+    outputs:
+      helpRequestLink: $response.body#/helpRequestLink
+    x-event-model:
+      lane: Cook Assistance
+      slice: Request help
+      sliceType: state-change
+      image: 1
+      stickies:
+      - Request help
+      - Help requested
+      status: on-board
+  - stepId: awaitHelpProvided
+    description: 'Nobody presses anything here: Notification informs the Community or the Chef, the AI
+      Avatar is asked, and the cook waits for Help provided.'
+    operationId: $sourceDescriptions.cookingAssistanceEvents.consumeHelpProvided
+    action: receive
+    correlationId: $inputs.correlationId
+    timeout: 1800000
+    dependsOn:
+    - requestHelp
+    successCriteria:
+    - context: $message.payload
+      condition: $.helpRequestStatus == 'ANSWERED'
+      type: jsonpath
+    onFailure:
+    - name: nobodyAnswered
+      type: end
+    outputs:
+      helpId: $message.payload#/helpId
+      helpProviderType: $message.payload#/helpProviderType
+    x-event-model:
+      lane: Notification · AI Avatar
+      slice: Community / Chef informed · Avatar asked → Help provided
+      sliceType: automation
+      image: 1
+      stickies:
+      - Community / Chef informed
+      - Avatar asked
+      - Provide help
+      - Help provided
+      status: on-board
+    parameters: []
+  - stepId: viewHelp
+    description: The cook reads the help and sees who gave it.
+    operationId: $sourceDescriptions.cookingAssistanceApi.getHelpById
+    parameters:
+    - name: helpId
+      in: path
+      value: $steps.awaitHelpProvided.outputs.helpId
+    - *id001
+    successCriteria:
+    - condition: $statusCode == 200
+    - context: $response.body
+      condition: $.helpId
+      type: jsonpath
+    outputs:
+      answerTitle: $response.body#/answerTitle
+      answer: $response.body#/answer
+    x-event-model:
+      lane: Cook Assistance
+      slice: Help
+      sliceType: state-view
+      image: 1
+      stickies:
+      - Help
+      status: on-board
+    onFailure: []
+  outputs:
+    helpRequestLink: $steps.requestHelp.outputs.helpRequestLink
+    helpId: $steps.awaitHelpProvided.outputs.helpId
+    answerTitle: $steps.viewHelp.outputs.answerTitle
+- workflowId: provideHelp
+  summary: A community cook or chef picks an open help request and answers it.
+  description: 'Second actor on the board (Community Cook, Chef): after Community / Chef
+
+    informed, they look at the Help request and Provide help. Their answer is
+
+    what ends the cook''s wait in getHelpWhenStuck.
+
+    '
+  x-event-model:
+    lane: Notification → Cook Assistance
+    actor: Community Cook or Chef
+    image: 1
+  inputs:
+    type: object
+    required:
+    - answerTitle
+    - helpProviderType
+    - answer
+    properties:
+      answerTitle:
+        type: string
+        description: Short headline of the answer.
+      helpProviderType:
+        type: string
+        description: CHEF or COMMUNITY.
+      answer:
+        type: object
+        description: The help itself; its answerType must equal the request type.
+  steps:
+  - stepId: viewOpenHelpRequests
+    description: The helper sees the open help requests.
+    operationId: $sourceDescriptions.cookingAssistanceApi.listHelpRequests
+    parameters:
+    - name: status
+      in: query
+      value: OPEN
+    - *id001
+    successCriteria:
+    - condition: $statusCode == 200
+    - context: $response.body
+      condition: $[0].helpRequestId
+      type: jsonpath
+    outputs:
+      helpRequestId: $response.body#/0/helpRequestId
+    x-event-model:
+      lane: Notification
+      slice: Help request
+      sliceType: state-view
+      image: 1
+      stickies:
+      - Help request
+      status: on-board
+    onFailure: []
+  - stepId: provideHelp
+    description: The helper answers the help request.
+    operationId: $sourceDescriptions.cookingAssistanceApi.createHelp
+    parameters:
+    - *id001
+    requestBody:
+      contentType: application/json
+      payload:
+        helpRequest: $steps.viewOpenHelpRequests.outputs.helpRequestId
+        answerTitle: $inputs.answerTitle
+        helpProviderType: $inputs.helpProviderType
+        answer: $inputs.answer
+    successCriteria:
+    - condition: $statusCode == 201
+    onFailure:
+    - name: helpInvariantViolated
+      type: end
+      criteria:
+      - condition: $statusCode == 400
+    outputs:
+      helpLink: $response.body#/helpLink
+    x-event-model:
+      lane: Cook Assistance
+      slice: Provide help
+      sliceType: state-change
+      image: 1
+      stickies:
+      - Provide help
+      - Help provided
+      status: on-board
+  outputs:
+    helpLink: $steps.provideHelp.outputs.helpLink

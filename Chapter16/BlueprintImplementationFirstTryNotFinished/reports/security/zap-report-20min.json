@@ -1,0 +1,439 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Mon, 26 Oct 2026 11:58:22",
+	"created": "2026-10-26T11:58:22.974489927Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://host.docker.internal:8099",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "98"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8099",
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "1"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8099",
+			"key": "insight.endpoint.ctype.application/problem+json",
+			"description": "Percentage of endpoints with content type application/problem+json",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8099",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "66"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8099",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "33"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://host.docker.internal:8099",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "18"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://host.docker.internal:8099",
+			"@host": "host.docker.internal",
+			"@port": "8099",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-2",
+					"alert": "A Server Error response code was returned by the server",
+					"name": "A Server Error response code was returned by the server",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A response code of 500 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "229",
+							"uri": "http://host.docker.internal:8099",
+							"nodeName": "http:\/\/host.docker.internal:8099",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://host.docker.internal:8099/3517752317836939590",
+							"nodeName": "http:\/\/host.docker.internal:8099\/3517752317836939590",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "230",
+							"uri": "http://host.docker.internal:8099/cooking-assistance",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/cancellation",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/cancellation",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e/acceptance",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\/acceptance",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e/rejection",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\/rejection",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						}
+					],
+					"count": "6",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "229"
+				},
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "24",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/cancellation",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/cancellation",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e/acceptance",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\/acceptance",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e/rejection",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\/rejection",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500 Internal Server Error",
+							"otherinfo": ""
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "7"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "11",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/6074875640674003848",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/6074875640674003848",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests?status=REQUESTED&topic=MENU&addressee=COMMUNITY&requester=requester&page=0&size=20",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests (addressee,page,requester,size,status,topic)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3103785567922549994",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3103785567922549994",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/8136065767254487528",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/8136065767254487528",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "231",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/helps?status=http%3A%2F%2Fwww.google.com%2F&page=0&size=20",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/helps (page,size,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/helps?status=PROVIDED&page=0&size=20",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/helps (page,size,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "261",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e/6245694477276509995",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\/6245694477276509995",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "404",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/8674433082891193176",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/8674433082891193176",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests ()({title,topic,description,recipeId,howToStepId,ingredientId,addressees:[],chefId,plannedMealDate,pictures:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/chef-review",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/chef-review ()({helpId,chefId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/helps",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/helps ()({answerTitle,answer:{topic,note,servings,meal,howToServe,courses:[{dish,recipeId}]}})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "73",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/helps",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/helps ()({answerTitle,answer:{topic,note,servings,meal,howToServe,courses:[{dish,recipeId}]}})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "429",
+							"otherinfo": ""
+						}
+					],
+					"count": "15",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "19"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "21",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/chef-review",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/chef-review ()({helpId,chefId})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/help-requests/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d/helps",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/help-requests\/3f1c9a52-7d4e-4b8a-9c21-5e6f7a8b9c0d\/helps ()({answerTitle,answer:{topic,note,servings,meal,howToServe,courses:[{dish,recipeId}]}})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e/acceptance",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\/acceptance",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://host.docker.internal:8099/cooking-assistance/helps/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e/rejection",
+							"nodeName": "http:\/\/host.docker.internal:8099\/cooking-assistance\/helps\/5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e\/rejection",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "12"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

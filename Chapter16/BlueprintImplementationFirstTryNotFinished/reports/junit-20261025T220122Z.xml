@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="0" skipped="0" tests="6" time="661.228600">
+  <testsuite name="schemathesis" hostname="Mac.speedport.ip" errors="0" failures="0" skipped="0" tests="6" time="661.228600">
+    <testcase name="GET /help-requests" time="120.531109" />
+    <testcase name="POST /help-requests" time="240.003298" />
+    <testcase name="GET /help-requests/{helpRequestId}" time="0.317215" />
+    <testcase name="GET /help-requests/{helpRequestId}/helps" time="119.854239" />
+    <testcase name="GET /helps/{helpId}" time="60.270764" />
+    <testcase name="Stateful tests" time="120.251976" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1270" width="1600" height="1270" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="1600" height="1240" fill="#fff"/>
+<text x="40" y="42" font-size="22" fill="#111" font-weight="bold" text-anchor="start"><tspan x="40" dy="0">Cook Assistance — Container diagram (C4 level 2)</tspan></text>
+<text x="40" y="66" font-size="13" fill="#555" font-weight="normal" text-anchor="start"><tspan x="40" dy="0">Larder · Increment 0 (walking skeleton) · as built in Chapter16/BlueprintImplementation · dashed = planned, not built yet</tspan></text>
+<circle cx="420" cy="114" r="22" fill="#08427b" stroke="#073b6f" stroke-width="2"/>
+<rect x="305.0" y="132" width="230" height="88" rx="22" fill="#08427b" stroke="#073b6f" stroke-width="2"/>
+<text x="420" y="158" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="420" dy="0">Cook</tspan></text>
+<text x="420" y="178" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="420" dy="0">Asks for help with one step</tspan><tspan x="420" dy="14.950000000000001">of a recipe; accepts or rejects helps</tspan></text>
+<circle cx="800" cy="114" r="22" fill="#08427b" stroke="#073b6f" stroke-width="2"/>
+<rect x="685.0" y="132" width="230" height="88" rx="22" fill="#08427b" stroke="#073b6f" stroke-width="2"/>
+<text x="800" y="158" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="800" dy="0">Community Cook / Chef</tspan></text>
+<text x="800" y="178" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="800" dy="0">Answers help requests</tspan><tspan x="800" dy="14.950000000000001">of other cooks</tspan></text>
+<circle cx="115" cy="812" r="22" fill="#08427b" stroke="#073b6f" stroke-width="2"/>
+<rect x="20.0" y="830" width="190" height="80" rx="22" fill="#08427b" stroke="#073b6f" stroke-width="2"/>
+<text x="115" y="856" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="115" dy="0">Operator</tspan></text>
+<text x="115" y="876" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="115" dy="0">Runs the service; rebuilds</tspan><tspan x="115" dy="14.950000000000001">read models</tspan></text>
+<rect x="240" y="262" width="330" height="110" rx="10" fill="#999" stroke="#8a8a8a" stroke-width="2"/>
+<text x="405.0" y="286" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="405.0" dy="0">Meal Planning / Meal Preparation</tspan></text>
+<text x="405.0" y="304" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="405.0" dy="0">[Micro-UIs · external, Larder AppShell]</tspan></text>
+<text x="405.0" y="326" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="405.0" dy="0">Call the Help API on behalf of the cook</tspan><tspan x="405.0" dy="15.600000000000001">(ADR0004, ADR-CA-019)</tspan></text>
+<rect x="220" y="410" width="815" height="520" rx="6" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="10 6"/>
+<text x="236" y="914" font-size="16" fill="#222" font-weight="bold" text-anchor="start"><tspan x="236" dy="0">Cook Assistance</tspan></text>
+<text x="236" y="930" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"></text>
+<text x="380" y="914" font-size="12" fill="#555" font-weight="normal" text-anchor="start"><tspan x="380" dy="0">[Bounded context · separate service, ADR-CA-002]</tspan></text>
+<rect x="620" y="432" width="320" height="104" rx="10" fill="#a9c8ea" stroke="#3c7fc0" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="780.0" y="456" font-size="15" fill="#0b2a4a" font-weight="bold" text-anchor="middle"><tspan x="780.0" dy="0">Cook Assistance micro-UI</tspan></text>
+<text x="780.0" y="474" font-size="11.5" fill="#0b2a4a" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="780.0" dy="0">[Micro-UI in AppShell — planned, later run]</tspan></text>
+<text x="780.0" y="496" font-size="12" fill="#0b2a4a" font-weight="normal" text-anchor="middle"><tspan x="780.0" dy="0">Lets cooks and helpers work with help</tspan><tspan x="780.0" dy="15.600000000000001">requests (ADR-CA-019)</tspan></text>
+<rect x="600" y="600" width="360" height="180" rx="10" fill="#438dd5" stroke="#3c7fc0" stroke-width="2"/>
+<text x="780.0" y="624" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="780.0" dy="0">Cook Assistance Service</tspan></text>
+<text x="780.0" y="642" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="780.0" dy="0">[Node.js 22 · TypeScript · NestJS 11]</tspan></text>
+<text x="780.0" y="664" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="780.0" dy="0">REST API (OpenAPI 2.0.0, /help-requests, /helps),</tspan><tspan x="780.0" dy="15.600000000000001">JWT checks, use cases &amp; aggregates</tspan><tspan x="780.0" dy="15.600000000000001">(hexagonal), Grandma Avatar consumer (ACL),</tspan><tspan x="780.0" dy="15.600000000000001">transactional outbox + relay (500 ms)</tspan></text>
+<path d="M250,626 L250,738 A125.0,14 0 0 0 500,738 L500,626" fill="#438dd5" stroke="#3c7fc0" stroke-width="2"/>
+<ellipse cx="375.0" cy="626" rx="125.0" ry="14" fill="#5a9de0" stroke="#3c7fc0" stroke-width="2"/>
+<text x="375.0" y="656" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="375.0" dy="0">Cook Assistance DB</tspan></text>
+<text x="375.0" y="674" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="375.0" dy="0">[PostgreSQL 16 · schema cook_assistance]</tspan></text>
+<text x="375.0" y="694" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="375.0" dy="0">help_request · help · outbox</tspan><tspan x="375.0" dy="15.600000000000001">processed_message</tspan><tspan x="375.0" dy="15.600000000000001">help_request_view · help_view</tspan></text>
+<rect x="262" y="800" width="226" height="96" rx="10" fill="#438dd5" stroke="#3c7fc0" stroke-width="2"/>
+<text x="375.0" y="824" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="375.0" dy="0">rebuild-views</tspan></text>
+<text x="375.0" y="842" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="375.0" dy="0">[Node.js CLI · npm run rebuild-views]</tspan></text>
+<text x="375.0" y="864" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="375.0" dy="0">Empties and rebuilds the views</tspan><tspan x="375.0" dy="15.600000000000001">from the outbox (ADR-CA-012)</tspan></text>
+<rect x="1270" y="432" width="290" height="110" rx="10" fill="#999" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1415.0" y="456" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="1415.0" dy="0">Keycloak</tspan></text>
+<text x="1415.0" y="474" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="1415.0" dy="0">[Identity provider · OIDC]</tspan></text>
+<text x="1415.0" y="496" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="1415.0" dy="0">Issues access tokens for cooks;</tspan><tspan x="1415.0" dy="15.600000000000001">publishes signing keys (JWKS)</tspan></text>
+<rect x="1270" y="618" width="290" height="120" rx="10" fill="#999" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1415.0" y="642" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="1415.0" dy="0">Recipe Catalog</tspan></text>
+<text x="1415.0" y="660" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="1415.0" dy="0">[External system · Larder context]</tspan></text>
+<text x="1415.0" y="682" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="1415.0" dy="0">Recipes, how-to steps and</tspan><tspan x="1415.0" dy="15.600000000000001">ingredients (upstream OpenAPI)</tspan></text>
+<path d="M616,990 L964,990 A16,59.0 0 0 1 964,1108 L616,1108 A16,59.0 0 0 1 616,990" fill="#999" stroke="#8a8a8a" stroke-width="2"/>
+<ellipse cx="964" cy="1049.0" rx="16" ry="59.0" fill="#aaa" stroke="#8a8a8a" stroke-width="2"/>
+<text x="782.0" y="1016" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="782.0" dy="0">Larder Message Broker</tspan></text>
+<text x="782.0" y="1034" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="782.0" dy="0">[RabbitMQ 3.13 · shared, ADR0003]</tspan></text>
+<text x="782.0" y="1054" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="782.0" dy="0">Exchange cook-assistance (topic, owned),</tspan><tspan x="782.0" dy="15.600000000000001">queue cook-assistance.grandma-avatar-</tspan><tspan x="782.0" dy="15.600000000000001">help-provided (quorum, DLX)</tspan></text>
+<rect x="222" y="990" width="262" height="118" rx="10" fill="#999" stroke="#8a8a8a" stroke-width="2"/>
+<text x="353.0" y="1014" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="353.0" dy="0">Grandma Avatar AI</tspan></text>
+<text x="353.0" y="1032" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="353.0" dy="0">[External system · Larder context]</tspan></text>
+<text x="353.0" y="1054" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="353.0" dy="0">Answers help requests</tspan><tspan x="353.0" dy="15.600000000000001">addressed to it</tspan></text>
+<rect x="1270" y="990" width="290" height="118" rx="10" fill="#999" stroke="#8a8a8a" stroke-width="2"/>
+<text x="1415.0" y="1014" font-size="15" fill="#fff" font-weight="bold" text-anchor="middle"><tspan x="1415.0" dy="0">Notification</tspan></text>
+<text x="1415.0" y="1032" font-size="11.5" fill="#fff" font-weight="normal" text-anchor="middle" font-style="italic"><tspan x="1415.0" dy="0">[External system · Larder context]</tspan></text>
+<text x="1415.0" y="1054" font-size="12" fill="#fff" font-weight="normal" text-anchor="middle"><tspan x="1415.0" dy="0">Informs addressed helpers</tspan><tspan x="1415.0" dy="15.600000000000001">and requesters</tspan></text>
+<polyline points="420,220 410,262" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="418" y="246" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="418" dy="0">Asks for help, reads answers</tspan></text>
+<polyline points="535,180 660,432" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="622" y="340" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="622" dy="0">Manages own help requests</tspan></text>
+<polyline points="800,220 790,432" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="802" y="322" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="802" dy="0">Answers help requests</tspan></text>
+<polyline points="780,536 780,600" fill="none" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="790" y="572" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="790" dy="0">Uses API [HTTPS]</tspan></text>
+<polyline points="450,372 450,575 640,575 640,600" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="460" y="470" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="460" dy="0">POST /help-requests</tspan><tspan x="460" dy="14.950000000000001">GET help requests, helps</tspan><tspan x="460" dy="14.950000000000001">[JSON/HTTPS, bearer token]</tspan></text>
+<polyline points="600,690 500,690" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="550" y="670" font-size="11.5" fill="#333" font-weight="normal" text-anchor="middle"><tspan x="550" dy="0">Reads/writes</tspan><tspan x="550" dy="14.950000000000001">[SQL, Kysely]</tspan></text>
+<polyline points="375,800 375,752" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="385" y="782" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="385" dy="0">Replays outbox</tspan><tspan x="385" dy="14.950000000000001">[SQL]</tspan></text>
+<polyline points="210,835 262,846" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="236" y="826" font-size="11.5" fill="#333" font-weight="normal" text-anchor="middle"><tspan x="236" dy="0">Runs</tspan></text>
+<polyline points="960,625 1110,625 1110,487 1270,487" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1120" y="560" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="1120" dy="0">Fetches JWKS to verify</tspan><tspan x="1120" dy="14.950000000000001">bearer tokens [HTTPS]</tspan></text>
+<polyline points="960,705 1270,705" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1145" y="663" font-size="11.5" fill="#333" font-weight="normal" text-anchor="middle"><tspan x="1145" dy="0">Looks up step / ingredient</tspan><tspan x="1145" dy="14.950000000000001">[HTTPS, 150 ms, circuit breaker]</tspan><tspan x="1145" dy="14.950000000000001">503 until token provider (ADR-CA-015)</tspan></text>
+<polyline points="740,780 740,990" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="730" y="858" font-size="11.5" fill="#333" font-weight="normal" text-anchor="end"><tspan x="730" dy="0">Publishes help.requested,</tspan><tspan x="730" dy="14.950000000000001">help.provided (outbox relay)</tspan><tspan x="730" dy="14.950000000000001">[AMQP 0-9-1, publisher confirms]</tspan></text>
+<polyline points="860,990 860,780" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="870" y="858" font-size="11.5" fill="#333" font-weight="normal" text-anchor="start"><tspan x="870" dy="0">Delivers grandma-avatar.</tspan><tspan x="870" dy="14.950000000000001">help.provided</tspan><tspan x="870" dy="14.950000000000001">[AMQP, manual ack, ≤5 tries]</tspan></text>
+<polyline points="612,1025 484,1025" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="548" y="1016" font-size="11.5" fill="#333" font-weight="normal" text-anchor="middle"><tspan x="548" dy="0">help.requested</tspan></text>
+<polyline points="484,1075 612,1075" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="548" y="1094" font-size="11.5" fill="#333" font-weight="normal" text-anchor="middle"><tspan x="548" dy="0">grandma-avatar.</tspan><tspan x="548" dy="14.950000000000001">help.provided</tspan></text>
+<polyline points="968,1048 1270,1048" fill="none" stroke="#555" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1120" y="1020" font-size="11.5" fill="#333" font-weight="normal" text-anchor="middle"><tspan x="1120" dy="0">help.requested, help.provided</tspan><tspan x="1120" dy="14.950000000000001">[AMQP]</tspan></text>
+<rect x="40" y="1160" width="22" height="16" rx="3" fill="#438dd5"/>
+<text x="70" y="1173" font-size="12" fill="#333" font-weight="normal" text-anchor="start"><tspan x="70" dy="0">Container of Cook Assistance</tspan></text>
+<rect x="270" y="1160" width="22" height="16" rx="3" fill="#a9c8ea" stroke="#3c7fc0" stroke-dasharray="4 3"/>
+<text x="300" y="1173" font-size="12" fill="#333" font-weight="normal" text-anchor="start"><tspan x="300" dy="0">Planned container</tspan></text>
+<rect x="440" y="1160" width="22" height="16" rx="3" fill="#999"/>
+<text x="470" y="1173" font-size="12" fill="#333" font-weight="normal" text-anchor="start"><tspan x="470" dy="0">External system / container</tspan></text>
+<rect x="660" y="1160" width="22" height="16" rx="8" fill="#08427b"/>
+<text x="690" y="1173" font-size="12" fill="#333" font-weight="normal" text-anchor="start"><tspan x="690" dy="0">Person</tspan></text>
+<line x1="770" y1="1168" x2="810" y2="1168" stroke="#555" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="820" y="1173" font-size="12" fill="#333" font-weight="normal" text-anchor="start"><tspan x="820" dy="0">Planned interaction</tspan></text>
+<text x="40" y="1206" font-size="11.5" fill="#666" font-weight="normal" text-anchor="start"><tspan x="40" dy="0">Sources: src/main.ts, src/cook-assistance/service.ts, contracts/asyncapi/cook-assistance.asyncapi.yaml, ADR-CA-002/003/004/008/012/015/019. Out of scope in increment 0: read cache (ADR-CA-013), publishing of the other lifecycle events.</tspan></text>
+</svg>

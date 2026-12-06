@@ -1,0 +1,30 @@
+npm audit (service and generators)
+OSV-Scanner (the three lockfiles: service, generators, contract tools)
+Starting filesystem walk for root: /
+Scanned /src/package-lock.json file and found 790 packages
+Scanned /src/tools/codegen/package-lock.json file and found 199 packages
+Scanned /src/tools/contract/requirements.lock file and found 42 packages
+End status: 0 dirs visited, 3 inodes visited, 3 Extract calls, 70.303667ms elapsed, 70.303709ms wall time
+GHSA-q7qp-rjg7-q26m and 1 alias have been filtered out because: ADR-CA-021: multer via @nestjs/platform-express; no multipart in the service (gate test in edge.spec.ts)
+GHSA-gpvv-69j7-gwj8 and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-5xp3-jfq3-5q8x and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-mq26-g339-26xf and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-4xh5-x5gv-qwph and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-6vgw-5pg2-w6jp and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-wf93-45jw-7689 and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-58qw-9mgm-455v and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-jp4c-xjxw-mgf9 and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+GHSA-qwm4-qh6w-59xr and 2 aliases have been filtered out because: false positive (security review increment 0): pip 9.0.3 is not in tools/contract/requirements.lock; OSV-Scanner assumes it for pip_api; the venv has pip 26.2.2
+Filtered 19 vulnerabilities from output
+/src/tools/security/osv-scanner.toml has unused ignores:
+ - PYSEC-2020-173
+ - PYSEC-2021-437
+ - PYSEC-2023-228
+ - PYSEC-2026-1795
+ - PYSEC-2026-1796
+ - PYSEC-2026-196
+ - PYSEC-2026-2875
+ - PYSEC-2026-2876
+ - PYSEC-2026-3721
+gitleaks (every commit that touched the service folder; local test tokens in reports/ are never committed)
+semgrep (p/typescript, p/owasp-top-ten)

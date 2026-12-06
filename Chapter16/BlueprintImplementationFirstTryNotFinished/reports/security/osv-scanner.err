@@ -1,0 +1,5 @@
+Starting filesystem walk for root: /
+Scanned /src/package-lock.json file and found 790 packages
+Scanned /src/tools/codegen/package-lock.json file and found 199 packages
+Scanned /src/tools/contract/requirements.lock file and found 42 packages
+End status: 0 dirs visited, 3 inodes visited, 3 Extract calls, 67.081375ms elapsed, 67.081458ms wall time

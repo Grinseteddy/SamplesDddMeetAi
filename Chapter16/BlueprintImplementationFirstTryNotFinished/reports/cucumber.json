@@ -1,0 +1,929 @@
+[
+  {
+    "description": "  As a Cook, I want to ask the community and/or Grandma Avatar for help with one preparation step of a recipe,\n  and receive Grandma Avatar's answer, so that I get help in preparing my meal.",
+    "elements": [
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;a-cook-asks-what-\"warm\"-means-in-step-3-of-sunday-scones",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "A cook asks what \"warm\" means in step 3 of Sunday scones",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1336619042
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 273375
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 92327417
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 14,
+            "name": "the cook asks the community and Grandma Avatar about step 3 of \"Sunday scones\": \"What means 'warm'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:89"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 67874
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 15,
+            "name": "the help request is created",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:96"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 460039624
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "\"Help requested\" is published for it",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:101"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 24518874
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 12
+          },
+          {
+            "name": "@R1",
+            "line": 12
+          },
+          {
+            "name": "@ex.1",
+            "line": 12
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;a-request-without-a-step-is-rejected",
+        "keyword": "Scenario",
+        "line": 19,
+        "name": "A request without a step is rejected",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1289137582
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 79084
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 12826583
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "the cook asks Grandma Avatar about \"Sunday scones\" without naming a step",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 175457
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "the request is rejected: name the step",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:125"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26485708
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "the cook has no help request",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1522207
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 18
+          },
+          {
+            "name": "@R1",
+            "line": 18
+          },
+          {
+            "name": "@ex.2",
+            "line": 18
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;a-step-the-recipe-does-not-have-is-rejected",
+        "keyword": "Scenario",
+        "line": 25,
+        "name": "A step the recipe does not have is rejected",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1303228124
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 137249
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31730916
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 26,
+            "name": "the cook asks Grandma Avatar about step 9 of \"Sunday scones\": \"What means 'golden'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:89"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 44750
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 27,
+            "name": "the request is rejected because the step is not in the recipe",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:142"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 26559750
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 28,
+            "name": "the cook has no help request",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2576709
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 24
+          },
+          {
+            "name": "@R2",
+            "line": 24
+          },
+          {
+            "name": "@ex.1",
+            "line": 24
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;a-request-addressed-to-the-community-and-grandma-avatar-is-created",
+        "keyword": "Scenario",
+        "line": 31,
+        "name": "A request addressed to the community and Grandma Avatar is created",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1224865375
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 72082
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32093750
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 32,
+            "name": "the cook asks the community and Grandma Avatar about step 3 of \"Sunday scones\": \"What means 'warm'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:89"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 141833
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 33,
+            "name": "the help request is created, addressed to the community and Grandma Avatar",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:147"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1556417
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 30
+          },
+          {
+            "name": "@R3",
+            "line": 30
+          },
+          {
+            "name": "@ex.1",
+            "line": 30
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;a-chef-cannot-be-asked-about-a-preparation-step",
+        "keyword": "Scenario",
+        "line": 36,
+        "name": "A Chef cannot be asked about a preparation step",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1214562708
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64666
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 10327916
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 37,
+            "name": "the cook asks Chef A about step 3 of \"Sunday scones\": \"What means 'warm'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:89"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 69999
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 38,
+            "name": "the request is refused: Chefs are only allowed for Meal plan",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:152"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 22418792
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 39,
+            "name": "the cook has no help request",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1680250
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 35
+          },
+          {
+            "name": "@R3",
+            "line": 35
+          },
+          {
+            "name": "@ex.2",
+            "line": 35
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;a-request-without-an-addressee-is-rejected",
+        "keyword": "Scenario",
+        "line": 42,
+        "name": "A request without an addressee is rejected",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1335050166
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 61624
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9648750
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 43,
+            "name": "the cook asks nobody about step 3 of \"Sunday scones\": \"What means 'warm'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:89"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 66166
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 44,
+            "name": "the request is rejected: address the community or Grandma Avatar",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:129"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 25105833
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 45,
+            "name": "the cook has no help request",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 3905124
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 41
+          },
+          {
+            "name": "@R3",
+            "line": 41
+          },
+          {
+            "name": "@ex.3",
+            "line": 41
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;a-request-without-a-question-is-rejected",
+        "keyword": "Scenario",
+        "line": 48,
+        "name": "A request without a question is rejected",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1262143832
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 64582
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 10188249
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 49,
+            "name": "the cook asks Grandma Avatar about step 3 of \"Sunday scones\" without a question",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:156"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 51499
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 50,
+            "name": "the request is rejected: ask a question",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:133"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 20380375
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 51,
+            "name": "the cook has no help request",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:137"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2373124
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 47
+          },
+          {
+            "name": "@R8",
+            "line": 47
+          },
+          {
+            "name": "@ex.1",
+            "line": 47
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;several-open-requests-of-one-cook-for-the-same-recipe-and-step-are-allowed",
+        "keyword": "Scenario",
+        "line": 54,
+        "name": "Several open requests of one cook for the same recipe and step are allowed",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1205321959
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 49208
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 33571250
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 55,
+            "name": "the cook asked Grandma Avatar about step 3 of \"Sunday scones\": \"What means 'warm'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:163"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7702459
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 56,
+            "name": "the cook asks Grandma Avatar about step 3 of \"Sunday scones\": \"How long does it rest?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:89"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 21215749
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 57,
+            "name": "the cook has 2 open help requests",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:172"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 2209457
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B2-S01",
+            "line": 53
+          },
+          {
+            "name": "@no-rule",
+            "line": 53
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;grandma-avatar's-answer-about-step-3-is-recorded-for-the-request",
+        "keyword": "Scenario",
+        "line": 60,
+        "name": "Grandma Avatar's answer about step 3 is recorded for the request",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1307825375
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 58541
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 33415667
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 61,
+            "name": "the cook asked Grandma Avatar about step 3 of \"Sunday scones\": \"What means 'warm'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:163"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 207708
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 62,
+            "name": "Grandma Avatar answers about step 3 of \"Sunday scones\": \"Put the bowl next to the heater.\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:177"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 84158790
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 63,
+            "name": "the help is recorded for the request",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:185"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 405664666
+            },
+            "arguments": [],
+            "keyword": "And ",
+            "line": 64,
+            "name": "\"Help provided\" is published for it",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:101"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9341082
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B1-S04",
+            "line": 59
+          },
+          {
+            "name": "@R5",
+            "line": 59
+          },
+          {
+            "name": "@ex.1",
+            "line": 59
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "help-for-a-preparation-step;an-answer-about-another-step-is-refused",
+        "keyword": "Scenario",
+        "line": 67,
+        "name": "An answer about another step is refused",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1375818917
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 71334
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 10,
+            "name": "Recipe Catalog knows \"Sunday scones\" with 8 steps",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:79"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 34474540
+            },
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 68,
+            "name": "the cook asked Grandma Avatar about step 3 of \"Sunday scones\": \"What means 'warm'?\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:163"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 159958
+            },
+            "arguments": [],
+            "keyword": "When ",
+            "line": 69,
+            "name": "Grandma Avatar answers about step 4 of \"Sunday scones\": \"Bake it for 15 minutes.\"",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:177"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 87155874
+            },
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 70,
+            "name": "the answer is refused and no help is recorded",
+            "match": {
+              "location": "src/cook-assistance/acceptance/steps/preparation-step.steps.ts:195"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1551250
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@B1-S04",
+            "line": 66
+          },
+          {
+            "name": "@R5",
+            "line": 66
+          },
+          {
+            "name": "@ex.2",
+            "line": 66
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "help-for-a-preparation-step",
+    "line": 5,
+    "keyword": "Feature",
+    "name": "Help for a preparation step",
+    "tags": [],
+    "uri": "features/preparation-step.feature"
+  }
+]

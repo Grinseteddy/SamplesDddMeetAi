@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="1" skipped="0" tests="6" time="661.859459">
+  <testsuite name="schemathesis" hostname="Mac.speedport.ip" errors="0" failures="1" skipped="0" tests="6" time="661.859459">
+    <testcase name="GET /help-requests" time="121.261773" />
+    <testcase name="POST /help-requests" time="180.206267">
+      <failure type="failure">1. Test Case ID: OgrsCe
+
+- API rejected schema-compliant request
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"type":"https://larder.org/problems/cook-assistance/topic-not-yet-supported","title":"TopicNotYetSupported","status":422,"code":"TopicNotYetSupported","detail":"help with MENU is not offered yet","rule":null}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'version: 2.0.0' -H 'Content-Type: application/json' -d '{"title": "Dinner planning", "topic": "MENU", "description": "Dinner for six on 30 October, one guest is vegetarian.", "addressees": ["CHEF"], "chefId": "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f", "plannedMealDate": "2026-10-30"}' http://127.0.0.1:8099/cooking-assistance/help-requests</failure>
+    </testcase>
+    <testcase name="GET /help-requests/{helpRequestId}" time="59.994299" />
+    <testcase name="GET /help-requests/{helpRequestId}/helps" time="119.036465" />
+    <testcase name="GET /helps/{helpId}" time="1.283751" />
+    <testcase name="Stateful tests" time="180.076904" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,93 @@
+title Larder
+evolution Genesis->Custom-Built->Product (+rental)->Commodity (+utility)
+
+anchor Young families [0.97, 0.12]
+anchor Singles [0.97, 0.38]
+anchor Home cook [0.97, 0.62]
+anchor Prospect [0.97, 0.88]
+component Better cooking skills [0.90, 0.07]
+component Efficient usage of groceries [0.90, 0.21]
+component Create content [0.90, 0.36]
+component Rate content [0.90, 0.50]
+component Search recipes [0.90, 0.64]
+component Support cooking [0.90, 0.79]
+component Become a member [0.90, 0.93]
+
+component Grandma / Grandpa AI [0.68, 0.10] (build)
+component Famous chefs partner [0.78, 0.21] (build)
+component Community Engagement [0.61, 0.28] (build)
+component Content Creation [0.48, 0.30] (build)
+component Meal Chooser [0.73, 0.40] (build)
+component AI proposals [0.54, 0.46] inertia
+component Nutrition requirement management [0.42, 0.52] (buy)
+component Planner [0.66, 0.56] (buy)
+component Cookbook publishing [0.78, 0.60] (outsource)
+component Rating [0.59, 0.62]
+component Direct ordering [0.73, 0.72] (outsource)
+component Kitchen tool ordering [0.67, 0.75] (outsource)
+component Paywall for premium content [0.49, 0.74] (buy)
+component Member management [0.34, 0.82] (buy)
+component Timer [0.78, 0.93] (buy)
+component Recipe database [0.22, 0.48] (build)
+component Gen AI [0.26, 0.78] (buy)
+component Media storage [0.15, 0.86] (buy)
+component IDM [0.23, 0.88] (buy)
+component Payment [0.42, 0.90] (buy)
+component Cloud [0.05, 0.94] (buy)
+
+evolve Meal Chooser 0.58
+evolve AI proposals 0.64
+evolve Rating 0.80
+
+Young families->Better cooking skills
+Young families->Efficient usage of groceries
+Young families->Search recipes
+Singles->Better cooking skills
+Singles->Search recipes
+Home cook->Create content
+Home cook->Rate content
+Home cook->Search recipes
+Home cook->Support cooking
+Prospect->Become a member
+Better cooking skills->Famous chefs partner
+Better cooking skills->Grandma / Grandpa AI
+Better cooking skills->Community Engagement
+Efficient usage of groceries->AI proposals
+Efficient usage of groceries->Planner
+Efficient usage of groceries->Direct ordering
+Create content->Content Creation
+Create content->Cookbook publishing
+Rate content->Rating
+Search recipes->Meal Chooser
+Search recipes->AI proposals
+Search recipes->Nutrition requirement management
+Support cooking->Grandma / Grandpa AI
+Support cooking->Timer
+Support cooking->Kitchen tool ordering
+Become a member->Member management
+Become a member->Paywall for premium content
+Famous chefs partner->Content Creation
+Cookbook publishing->Content Creation
+Community Engagement->Content Creation
+Community Engagement->Member management
+Meal Chooser->AI proposals
+Meal Chooser->Nutrition requirement management
+Planner->Recipe database
+Rating->Member management
+Rating->Recipe database
+Grandma / Grandpa AI->Gen AI
+Grandma / Grandpa AI->Recipe database
+AI proposals->Gen AI
+AI proposals->Recipe database
+Nutrition requirement management->Recipe database
+Content Creation->Recipe database
+Content Creation->Media storage
+Paywall for premium content->Payment
+Paywall for premium content->Member management
+Direct ordering->Payment
+Kitchen tool ordering->Payment
+Member management->IDM
+Recipe database->Cloud
+Gen AI->Cloud
+Media storage->Cloud
+IDM->Cloud
